@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="theme-sage">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f3ec">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="SeqStudio：离线、零依赖、浏览器本地的序列与基因组分析工作台。">
+  <title>SeqStudio · 序列与基因组分析工作台</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="topbar__brand">
+        <div class="brand">SeqStudio<sup>®</sup></div>
+        <span class="topbar__kicker">序列与基因组分析</span>
+      </div>
+      <span class="topbar__divider" aria-hidden="true"></span>
+      <nav class="tabs" role="tablist" aria-label="分析模块">
+        <button type="button" class="tab" role="tab" data-module="overview" aria-selected="true">
+          <span class="tab__dot" aria-hidden="true"></span>概览
+        </button>
+        <button type="button" class="tab" role="tab" data-module="align" aria-selected="false">
+          <span class="tab__dot" aria-hidden="true"></span>比对
+        </button>
+        <button type="button" class="tab" role="tab" data-module="orf" aria-selected="false">
+          <span class="tab__dot" aria-hidden="true"></span>ORF
+        </button>
+        <button type="button" class="tab" role="tab" data-module="codon" aria-selected="false">
+          <span class="tab__dot" aria-hidden="true"></span>密码子
+        </button>
+        <button type="button" class="tab" role="tab" data-module="phylo" aria-selected="false">
+          <span class="tab__dot" aria-hidden="true"></span>系统发育
+        </button>
+      </nav>
+      <div class="topbar__spacer"></div>
+      <div class="topbar__actions">
+        <span class="chip topbar__dataset" id="dataset-chip">
+          <span class="chip__dot" aria-hidden="true"></span>
+          <span class="topbar__dataset-name" id="dataset-chip-name">基因组片段</span>
+          <span class="topbar__dataset-count" id="dataset-chip-count">3 条</span>
+          <span class="badge badge--warn" id="dataset-chip-kind">模拟数据</span>
+        </span>
+        <button type="button" class="btn topbar__export" id="export-btn" disabled>
+          <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.25">
+            <path d="M8 2v8.2M5 7.4l3 3 3-3M3 12.8h10"></path>
+          </svg>
+          导出
+        </button>
+      </div>
+    </header>
+
+    <div class="workbench">
+      <aside class="col col--left sidebar" aria-label="序列集与数据集">
+        <div class="sidebar__head">
+          <div class="sidebar__kicker">
+            <span class="eyebrow">当前数据集</span>
+            <span class="sidebar__module" id="module-indicator">模块 01 / 概览</span>
+          </div>
+          <div class="sidebar__title-row">
+            <h1 class="sidebar__title">序列集</h1>
+            <span class="sidebar__count num" id="seq-count"><b>0</b><span class="dim"> / 0</span></span>
+          </div>
+          <div class="sidebar__scope">
+            <span id="seq-scope">基因组片段</span>
+            <span class="dim"> · 当前数据集</span>
+          </div>
+          <label class="seq-search" for="seq-filter">
+            <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.25">
+              <circle cx="7" cy="7" r="4.1"></circle>
+              <path d="M10 10l3.3 3.3"></path>
+            </svg>
+            <input type="search" id="seq-filter" placeholder="筛选序列名称" autocomplete="off" spellcheck="false">
+          </label>
+          <div class="sidebar__actions">
+            <button type="button" class="btn btn--quiet btn--sm" id="select-all">全选</button>
+            <button type="button" class="btn btn--quiet btn--sm" id="invert">反选</button>
+            <span class="sidebar__select-hint">用于比对 / 建树</span>
+          </div>
+        </div>
+
+        <div class="seq-list scroll" id="seq-list" role="listbox" aria-label="当前数据集序列" aria-multiselectable="true"></div>
+
+        <div class="sidebar__foot">
+          <button type="button" class="btn sidebar__import" id="import-btn">
+            <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.25">
+              <path d="M8 13V4.8M5 7.8l3-3 3 3M3 3h10"></path>
+            </svg>
+            导入 FASTA
+          </button>
+          <div class="sidebar__rule"></div>
+          <div class="dataset-picker">
+            <div class="sidebar__kicker">
+              <label class="field__label" for="dataset-select">数据集</label>
+              <span class="badge badge--neutral">内置</span>
+            </div>
+            <select class="select" id="dataset-select" aria-label="选择数据集"></select>
+          </div>
+          <p class="hint sidebar__data-note" id="sidebar-data-note">内置数据为可复现的模拟数据，用于演示与算法验证。</p>
+        </div>
+      </aside>
+
+      <main class="col col--main">
+        <div class="main-scroll scroll" id="main" role="tabpanel" aria-label="分析工作区"></div>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="tip" id="tip" role="tooltip"></div>
+
+  <div class="modal-layer" id="import-modal" hidden>
+    <div class="modal-backdrop" id="import-backdrop"></div>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="import-title">
+      <header class="modal__head">
+        <div>
+          <div class="eyebrow">本地导入 / FASTA</div>
+          <h2 class="subtitle" id="import-title">导入 FASTA</h2>
+        </div>
+        <button type="button" class="btn btn--quiet btn--sm" id="import-close">关闭</button>
+      </header>
+      <div class="modal__body">
+        <p class="hint">支持多记录、注释行、空行、大小写与 RNA U→T。内容只在浏览器内解析，不发起网络请求。</p>
+        <label class="field" for="fasta-input">
+          <span class="field__label">FASTA 内容</span>
+          <textarea class="textarea" id="fasta-input" spellcheck="false" placeholder="&gt;sequence_1
+ATGGCCATTGTAATGGGCCGCTGAAAGGGTGCCCGATAG
+&gt;sequence_2
+ATGACCGTTAACGGTACGTAA"></textarea>
+        </label>
+        <div class="file-row">
+          <button type="button" class="btn btn--sm" id="pick-file">选择文件</button>
+          <span class="file-row__label mono" id="import-file-label">未选择文件</span>
+          <input type="file" id="fasta-file" accept=".fa,.fasta,.fna,.fas,.txt,text/plain" hidden>
+        </div>
+        <p class="form-error" id="import-error" role="alert"></p>
+      </div>
+      <footer class="modal__foot">
+        <span class="hint">本地计算 · 数据不上传</span>
+        <div class="row">
+          <button type="button" class="btn" id="import-cancel">取消</button>
+          <button type="button" class="btn btn--solid" id="import-submit">导入序列</button>
+        </div>
+      </footer>
+    </section>
+  </div>
+
+  <noscript>
+    <div class="noscript">SeqStudio 需要启用 JavaScript 才能运行本地算法。</div>
+  </noscript>
+
+  <script src="js/core/seq.js"></script>
+  <script src="js/core/align.js"></script>
+  <script src="js/core/msa.js"></script>
+  <script src="js/core/codon.js"></script>
+  <script src="js/core/phylo.js"></script>
+  <script src="js/core/data.js"></script>
+  <script src="js/ui/overview.js"></script>
+  <script src="js/ui/align.js"></script>
+  <script src="js/ui/orf.js"></script>
+  <script src="js/ui/codon.js"></script>
+  <script src="js/ui/phylo.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    /* 深链：#align / #orf / #codon / #phylo / #overview 直接打开对应模块，
+       便于把某个分析视图作为链接分享给合作者。 */
+    (function () {
+      function go() {
+        var name = (location.hash || '').replace(/^#\/?/, '').toLowerCase();
+        if (!name) return;
+        var tab = document.querySelector('.tab[data-module="' + name + '"]');
+        if (tab) tab.click();
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', go);
+      } else { go(); }
+    })();
+  </script>
+</body>
+</html>
