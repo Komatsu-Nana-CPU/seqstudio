@@ -208,7 +208,9 @@
         '<td class="mono num">' + U.fmtInt(row.record.seq.length) + '</td>' +
         '<td class="mono num">' + U.fixed(row.gc, 2) + '</td>' +
         '<td class="mono num">' + U.fmtInt(row.nCount) + '</td>' +
-        '<td class="mono num">' + U.fixed(row.tm.wallace, 1) + '</td>' +
+        '<td class="mono num">' + (row.tm.wallaceApplicable
+          ? U.fixed(row.tm.wallace, 1)
+          : '<span class="dim" title="Wallace 规则仅适用于约 14 bp 以内的短寡核苷酸">不适用</span>') + '</td>' +
         '<td class="mono num">' + U.fixed(row.tm.gc, 1) + '</td>' +
         '<td class="mono num">' + U.fixed(row.mw / 1000, 1) + '</td>' +
       '</tr>';
@@ -333,7 +335,7 @@
               '<tbody>' + detRows + '</tbody>',
             '</table>',
           '</div>',
-          '<div class="panel-note">Tm 为近似值。Wallace 规则适用于短引物；GC 法使用 64.9 + 41×(GC−16.4)/N。分子量为无盐双链 DNA 近似，N 碱基不计入。</div>',
+          '<div class="panel-note">Tm 为近似值。Wallace 规则仅适用于约 14 bp 以内的短寡核苷酸，超出适用范围时显示“不适用”；GC 法使用 64.9 + 41×(GC−16.4)/N。分子量为无盐双链 DNA 近似，N 碱基不计入。</div>',
         '</section>',
 
         '<section class="panel browser-panel">',

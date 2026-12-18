@@ -147,6 +147,9 @@ test('meltingTemp 同时给出 Wallace 与 GC 公式', function () {
   approx(tm.gc, 21.85, 1e-9, 'GC 法');
   approx(tm.gcPercent, 100, 1e-12, 'GC%');
   eq(tm.length, 8);
+  eq(tm.wallaceApplicable, true, '短片段 Wallace 适用');
+  const long = S.meltingTemp('A'.repeat(100));
+  eq(long.wallaceApplicable, false, '超长片段 Wallace 不适用');
 });
 
 test('revComp 支持 U、N 与反向互补', function () {

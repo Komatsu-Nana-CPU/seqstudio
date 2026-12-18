@@ -17,8 +17,8 @@
     paper3: '#efebe1',
     ink: '#1b1a17',
     ink2: '#45433c',
-    ink3: '#7a776d',
-    ink4: '#a5a296',
+    ink3: '#5f5c53',
+    ink4: '#6b685f',
     line: '#e3ddd0',
     line2: '#d2cbbb',
     accent: '#2e6a56',
@@ -31,7 +31,7 @@
     baseT: '#955a52',
     baseG: '#5c7a66',
     baseC: '#587183',
-    baseN: '#a5a296'
+    baseN: '#8a877c'
   };
 
   U.MONO = '"Cascadia Mono", "JetBrains Mono", Consolas, monospace';

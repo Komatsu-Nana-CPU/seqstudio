@@ -168,8 +168,10 @@
 
   /**
    * 两种经典熔点近似：
-   * Wallace: 2*(A+T) + 4*(G+C) ℃（适用于约 14 bp 内的短引物）
+   * Wallace: 2*(A+T) + 4*(G+C) ℃（仅适用于约 14 bp 以内的短引物）
    * GC 法: 64.9 + 41*(GC - 16.4)/N ℃
+   * 超出 Wallace 适用范围时 wallaceApplicable 为 false，界面显示“不适用”，
+   * 避免对长片段给出没有意义的数值。
    */
   function meltingTemp(seq) {
     var c = composition(seq);
@@ -178,6 +180,7 @@
     var gc = n ? 64.9 + 41 * (c.gc - 16.4) / n : 0;
     return {
       wallace: wallace,
+      wallaceApplicable: n > 0 && n <= 14,
       gc: gc,
       gcPercent: n ? (c.gc / n) * 100 : 0,
       length: n

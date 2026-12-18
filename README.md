@@ -45,7 +45,7 @@ SeqStudio 是一个零依赖、可完全离线的浏览器端序列与基因组�
 | 模块 | 已实现内容 |
 |---|---|
 | 数据与框架 | 四个可复现的内置模拟数据集；FASTA 本地导入；多选分析集；数据集切换；响应式工作台；所有计算在本机运行 |
-| 概览 | 序列数、总长、GC、ORF 数、最长 ORF 五项 KPI；20/50/100 bp 窗口的 GC 与 GC skew 叠加曲线；A/T/G/C/N 组成条；Wallace 与 GC 法 Tm；dsDNA 分子量近似；60 列带行号与坐标的序列浏览器 |
+| 概览 | 序列数、总长、GC、ORF 数、最长 ORF 五项 KPI；20/50/100 bp 窗口的 GC 与 GC skew 叠加曲线；A/T/G/C/N 组成条；Wallace（≤14 bp，超范围显示“不适用”）与 GC 法 Tm；dsDNA 分子量近似；60 列带行号与坐标的序列浏览器 |
 | 双序列比对 | Needleman-Wunsch 全局、Smith-Waterman 局部与 Gotoh 仿射空位；完整打分矩阵 Canvas 热力图；悬停读取 (i, j) 与分数；回溯路径高亮；每 60 列分区显示并标注错配与坐标；FASTA / 纯文本导出 |
 | ORF | 六框扫描；最小 aa 长度与「仅 ATG 起始」筛选；带方向箭头的六轨 Canvas；悬停显示坐标并在表格中高亮；表格展示起止、bp / aa 长度、起止密码子与前 30 aa；CSV 导出 |
 | 密码子 | 基于 CDS 集计算 64 个密码子的 RSCU；按氨基酸分组的双色条形图；ENC 数值与 20–61 刻度尺；每条 CDS 的 CAI；GC3s–ENC 散点及 Wright 期望曲线；密码子统计表；CSV 导出 |
@@ -76,7 +76,7 @@ python -m http.server 8000
 | 文件 | 算法 / 函数 | 说明与复杂度 |
 |---|---|---|
 | `js/core/seq.js` | `parseFasta` | 多记录、注释、空行、大小写与 RNA U→T；O(N)，N 为输入字符数 |
-| `js/core/seq.js` | `composition`、`gcContent`、`meltingTemp`、`molecularWeight` | 单次扫描；O(N)。Tm 使用 Wallace 与 GC% 两种近似；分子量为无盐 dsDNA 近似 |
+| `js/core/seq.js` | `composition`、`gcContent`、`meltingTemp`、`molecularWeight` | 单次扫描；O(N)。Tm 使用 Wallace（仅限约 14 bp 以内的短寡核苷酸，超范围显示“不适用”）与 GC% 两种近似；分子量为无盐 dsDNA 近似 |
 | `js/core/seq.js` | `gcSkewTrack`、`atSkewTrack` | 滑窗；默认非重叠，界面使用 W/4 步长获得平滑曲线；O(N)。GC skew = (G−C)/(G+C)，AT skew = (A−T)/(A+T) |
 | `js/core/seq.js` | `findOrfs` | 六框扫描，每个起始密码子向后寻找首个同框终止子；最坏 O(N²)，常见序列下接近 O(N)；结果计入终止密码子 |
 | `js/core/align.js` | `needlemanWunsch` | 全局比对，O(nm) 时间与 O(nm) 空间；完整 `Int32Array` 打分矩阵与 `Uint8Array` 回溯方向 |
@@ -166,7 +166,7 @@ node tests/run.js
 
 ```text
 用例：49 个，通过 49 个，失败 0 个
-断言：359 条
+断言：361 条
 结果：全部通过
 ```
 
@@ -185,13 +185,15 @@ B[3..7] = ACGTA
 
 ## 性能数据
 
-以下数字为本机实测，使用 Node.js v24.18.0、Windows 桌面环境、单线程，预热后重复采样。浏览器引擎和硬件不同，绝对耗时会变化。
+以下数字为 Node.js 实测，使用 Node.js v24.18.0、Windows 桌面环境、单线程，预热后重复采样。浏览器引擎和硬件不同，绝对耗时会变化；浏览器内的对照测量另见本节末尾。
 
 | 场景 | 输入 | 实测 |
 |---|---|---|
 | Needleman-Wunsch 1000 bp | 随机 ACGT，1000 × 1000，match=2 / mismatch=−1 / gap=−2 | 中位数 6.9 ms；9 次采样范围 6.4–9.5 ms |
 | Needleman-Wunsch 2000 bp | 随机 ACGT，2000 × 2000 | 28.4 ms |
 | Gotoh 1000 bp | 随机 ACGT，open=−5 / extend=−1 | 中位数 19.3 ms |
+
+浏览器界面的对照：在 Chrome 159（headless，1366×768）中打开页面，对默认基因组片段的两条序列（842 bp × 633 bp，NW 全局比对）连续运行。多次独立启动中，界面首次显示 12–30 ms，预热后连续 6 次为 4.2–13.3 ms。界面计时由页面内 `performance.now()` 读取，只包含算法内核的矩阵计算与回溯，不包含 Canvas 绘制与 DOM 更新，也不包含页面加载时的脚本解析。它与上表的 Node.js 实测是两套口径，不互相换算。
 
 1000 bp 的 NW 矩阵为 1001 × 1001，打分矩阵使用 `Int32Array` 约占 4.0 MB，回溯方向使用 `Uint8Array` 约占 1.0 MB。2000 bp 时矩阵规模约为 4.0 × 10⁶ 个单元格，仍处于完整矩阵可接受范围。
 
