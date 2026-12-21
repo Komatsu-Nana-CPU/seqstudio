@@ -122,6 +122,12 @@ seqstudio/
       phylo.js
   tests/
     run.js              # Node 原生断言测试
+  tools/
+    bench-seq.js        # 性能、建树准确性、已知答案抽查
+    bench-msa.js        # 中心星 MSA 质量边界
+  data/
+    seq-bench.json      # bench-seq.js 生成的结果
+    msa-bench.json      # bench-msa.js 生成的结果
   README.md
   LICENSE
   .gitignore
@@ -183,15 +189,26 @@ B[3..7] = ACGTA
 
 `ACGTA` 与 `ACGTA` 连续匹配 5 位，match=2 时局部得分为 10；8 分只对应次优的 4 bp 片段。测试因此断言 10，并在 `tests/run.js` 文件顶部记录了核对过程。算法没有为了匹配错误期望值而被修改。
 
+## 复现论文基准
+
+以下命令均在仓库根目录执行，只依赖 Node.js。脚本直接加载 `js/core/` 中的算法内核，并把结果写回仓库的 `data/` 目录：
+
+```bash
+node tools/bench-seq.js   # 比对性能、内存、NJ/UPGMA 准确性、正确性抽查
+node tools/bench-msa.js   # 中心星 MSA 的列数膨胀、空位占比、SP 得分比
+```
+
+仓库中保留了生成 `data/seq-bench.json` 与 `data/msa-bench.json` 的脚本和论文数据采集时的一份结果。重新运行会用当前机器的 Node.js 实测值覆盖它们：由固定种子生成的数据与算法输出可以逐项对上，绝对耗时则会随 CPU 与运行时版本变化。`bench-seq.js` 还输出 8/16 叶模拟树的 RF 距离、100 次 Bootstrap 耗时和若干已知答案的抽查结果。
+
 ## 性能数据
 
 以下数字为 Node.js 实测，使用 Node.js v24.18.0、Windows 桌面环境、单线程，预热后重复采样。浏览器引擎和硬件不同，绝对耗时会变化；浏览器内的对照测量另见本节末尾。
 
 | 场景 | 输入 | 实测 |
 |---|---|---|
-| Needleman-Wunsch 1000 bp | 随机 ACGT，1000 × 1000，match=2 / mismatch=−1 / gap=−2 | 中位数 6.9 ms；9 次采样范围 6.4–9.5 ms |
-| Needleman-Wunsch 2000 bp | 随机 ACGT，2000 × 2000 | 28.4 ms |
-| Gotoh 1000 bp | 随机 ACGT，open=−5 / extend=−1 | 中位数 19.3 ms |
+| Needleman-Wunsch 1000 bp | 随机 ACGT，1000 × 1000，match=2 / mismatch=−1 / gap=−2 | 6.51 ms |
+| Needleman-Wunsch 2000 bp | 随机 ACGT，2000 × 2000 | 28.18 ms |
+| Gotoh 1000 bp | 随机 ACGT，open=−5 / extend=−1 | 19.41 ms |
 
 浏览器界面的对照：在 Chrome 159（headless，1366×768）中打开页面，对默认基因组片段的两条序列（842 bp × 633 bp，NW 全局比对）连续运行。多次独立启动中，界面首次显示 12–30 ms，预热后连续 6 次为 4.2–13.3 ms。界面计时由页面内 `performance.now()` 读取，只包含算法内核的矩阵计算与回溯，不包含 Canvas 绘制与 DOM 更新，也不包含页面加载时的脚本解析。它与上表的 Node.js 实测是两套口径，不互相换算。
 

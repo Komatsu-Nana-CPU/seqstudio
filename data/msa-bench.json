@@ -1,0 +1,133 @@
+{
+  "params": {
+    "length": 500,
+    "score": {
+      "match": 2,
+      "mismatch": -1,
+      "gap": -2
+    },
+    "seeds": 6
+  },
+  "grid": [
+    {
+      "divergence": 0.05,
+      "k": 4,
+      "columns": 500,
+      "columnInflation": 1,
+      "gapFraction": 0,
+      "spRatio": 0.9997
+    },
+    {
+      "divergence": 0.05,
+      "k": 8,
+      "columns": 500,
+      "columnInflation": 1,
+      "gapFraction": 0,
+      "spRatio": 0.9999
+    },
+    {
+      "divergence": 0.05,
+      "k": 16,
+      "columns": 501,
+      "columnInflation": 1.002,
+      "gapFraction": 0.002,
+      "spRatio": 0.9976
+    },
+    {
+      "divergence": 0.1,
+      "k": 4,
+      "columns": 500.5,
+      "columnInflation": 1.001,
+      "gapFraction": 0.001,
+      "spRatio": 0.9962
+    },
+    {
+      "divergence": 0.1,
+      "k": 8,
+      "columns": 503,
+      "columnInflation": 1.006,
+      "gapFraction": 0.006,
+      "spRatio": 0.9874
+    },
+    {
+      "divergence": 0.1,
+      "k": 16,
+      "columns": 508,
+      "columnInflation": 1.016,
+      "gapFraction": 0.0157,
+      "spRatio": 0.9743
+    },
+    {
+      "divergence": 0.15,
+      "k": 4,
+      "columns": 506.5,
+      "columnInflation": 1.013,
+      "gapFraction": 0.0128,
+      "spRatio": 0.9698
+    },
+    {
+      "divergence": 0.15,
+      "k": 8,
+      "columns": 513.5,
+      "columnInflation": 1.027,
+      "gapFraction": 0.0263,
+      "spRatio": 0.9396
+    },
+    {
+      "divergence": 0.15,
+      "k": 16,
+      "columns": 521,
+      "columnInflation": 1.042,
+      "gapFraction": 0.0403,
+      "spRatio": 0.909
+    },
+    {
+      "divergence": 0.2,
+      "k": 4,
+      "columns": 515.5,
+      "columnInflation": 1.031,
+      "gapFraction": 0.0301,
+      "spRatio": 0.8983
+    },
+    {
+      "divergence": 0.2,
+      "k": 8,
+      "columns": 534.5,
+      "columnInflation": 1.069,
+      "gapFraction": 0.0645,
+      "spRatio": 0.806
+    },
+    {
+      "divergence": 0.2,
+      "k": 16,
+      "columns": 555,
+      "columnInflation": 1.11,
+      "gapFraction": 0.0991,
+      "spRatio": 0.7292
+    },
+    {
+      "divergence": 0.3,
+      "k": 4,
+      "columns": 547,
+      "columnInflation": 1.094,
+      "gapFraction": 0.0859,
+      "spRatio": 0.5694
+    },
+    {
+      "divergence": 0.3,
+      "k": 8,
+      "columns": 599.5,
+      "columnInflation": 1.199,
+      "gapFraction": 0.1659,
+      "spRatio": 0.1717
+    },
+    {
+      "divergence": 0.3,
+      "k": 16,
+      "columns": 678.5,
+      "columnInflation": 1.357,
+      "gapFraction": 0.2631,
+      "spRatio": -0.3245
+    }
+  ]
+}
