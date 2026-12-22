@@ -1,5 +1,9 @@
 # SeqStudio
 
+> **在线体验：** [https://komatsu-nana-cpu.github.io/seqstudio/](https://komatsu-nana-cpu.github.io/seqstudio/)
+>
+> 无需下载、安装依赖或配置环境，直接通过浏览器即可使用。
+
 ## 项目简介
 
 SeqStudio 是一个零依赖、可完全离线的浏览器端序列与基因组分析工作台，用于解决轻量生物信息学分析中环境安装重、依赖链长、原始序列不便离开本机的问题。所有计算由原生 DOM、Canvas 2D 和手写 SVG 在本地完成，不使用框架、外部字体、CDN、图表库或服务端接口。
