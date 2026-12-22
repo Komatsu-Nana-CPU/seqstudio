@@ -111,7 +111,8 @@
       if (!children.length) {
         var leafText = cleanName(node.name);
         parts.push('<g class="tree-leaf"><title>' + U.esc(node.name) + '</title>' +
-          '<text class="tree-label" x="' + (node._x + 7).toFixed(2) + '" y="' + node._y.toFixed(2) + '" dominant-baseline="middle">' + U.esc(leafText) + '</text></g>');
+          '<circle class="tree-node" cx="' + node._x.toFixed(2) + '" cy="' + node._y.toFixed(2) + '" r="2.6"></circle>' +
+          '<text class="tree-label" x="' + (node._x + 8).toFixed(2) + '" y="' + node._y.toFixed(2) + '" dominant-baseline="middle">' + U.esc(leafText) + '</text></g>');
       } else {
         if (showSupport && node !== tree && node.support != null && Number(node.support) >= 50) {
           parts.push('<text class="tree-support" x="' + (node._x + 4).toFixed(2) + '" y="' + (node._y - 5).toFixed(2) + '">' + Math.round(Number(node.support)) + '</text>');
@@ -382,7 +383,7 @@
           if (j === i) return '<td class="diag">0.0000</td>';
           var text = isFinite(value) ? U.fixed(value, 4) : '∞';
           var alpha = maxDistance ? 0.02 + Math.min(1, value / maxDistance) * 0.09 : 0.02;
-          return '<td class="lower-heat" style="background:rgba(46,106,86,' + alpha.toFixed(3) + ')">' + text + '</td>';
+    return '<td class="lower-heat" style="background:rgba(77,91,199,' + alpha.toFixed(3) + ')">' + text + '</td>';
         }).join('');
         return '<tr><th class="row-head" scope="row" title="' + U.esc(dm.names[i]) + '">' + U.esc(cleanName(dm.names[i])) + '</th>' + cells + '</tr>';
       }).join('');

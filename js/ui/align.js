@@ -5,7 +5,7 @@
   var Core = root.SeqCore;
   var A = Core.align;
 
-  var HEAT = ['#f1ece1', '#e6e8de', '#d6e0d6', '#c3d5c9', '#aac8b8', '#89af9b', '#689680', '#477a63', '#2e6a56'];
+  var HEAT = ['#f5f7fc', '#ebeff9', '#dfe5f6', '#d0d9f2', '#bbc8ed', '#a1b3e7', '#849ada', '#667fce', '#4158b9'];
   var METHOD_LABELS = {
     nw: 'Needleman-Wunsch · 全局',
     sw: 'Smith-Waterman · 局部',
@@ -292,7 +292,7 @@
       if (max <= min) max = min + 1;
 
       function colorFor(value) {
-        if (value <= -1e8) return '#f4f0e7';
+        if (value <= -1e8) return '#f5f7fc';
         var t = (value - min) / (max - min);
         t = Math.max(0, Math.min(0.9999, t));
         return HEAT[Math.floor(t * HEAT.length)];
@@ -381,13 +381,16 @@
             if (p === 0) ctx.moveTo(x, y);
             else ctx.lineTo(x, y);
           }
-          ctx.strokeStyle = 'rgba(163,58,46,.9)';
-          ctx.lineWidth = 1.5;
+          ctx.strokeStyle = 'rgba(255,255,255,.92)';
+          ctx.lineWidth = 3.2;
           ctx.lineJoin = 'round';
           ctx.lineCap = 'round';
           ctx.stroke();
+          ctx.strokeStyle = U.PALETTE.accent2;
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
           var last = path[path.length - 1];
-          ctx.fillStyle = U.PALETTE.bad;
+          ctx.fillStyle = U.PALETTE.accent2;
           ctx.beginPath();
           ctx.arc(geometry.l + ((last.j + 0.5) / cols) * geometry.pw, geometry.t + ((last.i + 0.5) / rows) * geometry.ph, 2, 0, Math.PI * 2);
           ctx.fill();
@@ -447,7 +450,7 @@
             hoverCell = null;
             chart.redraw();
           }
-          if (readout) readout.innerHTML = '悬停矩阵查看 (i, j) 与分数 · 红线为回溯路径';
+    if (readout) readout.innerHTML = '悬停矩阵查看 (i, j) 与分数 · 靛蓝线为回溯路径';
           U.hideTip();
           return;
         }
@@ -468,7 +471,7 @@
       canvas.addEventListener('mouseleave', function () {
         hoverCell = null;
         if (chart) chart.redraw();
-        if (readout) readout.innerHTML = '悬停矩阵查看 (i, j) 与分数 · 红线为回溯路径';
+    if (readout) readout.innerHTML = '悬停矩阵查看 (i, j) 与分数 · 靛蓝线为回溯路径';
         U.hideTip();
       });
     }
@@ -518,7 +521,7 @@
             '</div>' +
             '<div class="panel-body">' +
               '<div class="matrix-wrap"><canvas class="matrix-canvas" id="dp-canvas" aria-label="动态规划打分矩阵热力图"></canvas></div>' +
-              '<div class="matrix-readout" id="matrix-readout">悬停矩阵查看 (i, j) 与分数 · 红线为回溯路径</div>' +
+        '<div class="matrix-readout" id="matrix-readout">悬停矩阵查看 (i, j) 与分数 · 靛蓝线为回溯路径</div>' +
               '<div class="matrix-footer">' +
                 '<span id="matrix-legend"></span>' +
                 '<span class="matrix-caption">横轴：序列 B 的位点 j；纵轴：序列 A 的位点 i</span>' +

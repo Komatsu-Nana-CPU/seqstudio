@@ -12,31 +12,31 @@
   var U = UI.util = {};
 
   U.PALETTE = {
-    paper: '#f6f3ec',
-    paper2: '#fbf8f2',
-    paper3: '#efebe1',
-    ink: '#1b1a17',
-    ink2: '#45433c',
-    ink3: '#5f5c53',
-    ink4: '#6b685f',
-    line: '#e3ddd0',
-    line2: '#d2cbbb',
-    accent: '#2e6a56',
-    accent2: '#3f8468',
-    accentSoft: '#e4ede7',
-    bad: '#a33a2e',
-    warn: '#a9761f',
-    info: '#3a5c7a',
-    baseA: '#8c6d4f',
-    baseT: '#955a52',
-    baseG: '#5c7a66',
-    baseC: '#587183',
-    baseN: '#8a877c'
+    paper: '#f2f4f8',
+    paper2: '#ffffff',
+    paper3: '#e8edf5',
+    ink: '#151a24',
+    ink2: '#344054',
+    ink3: '#566377',
+    ink4: '#5f6e80',
+    line: '#dfe5ee',
+    line2: '#c7d1e0',
+    accent: '#4d5bc7',
+    accent2: '#3845aa',
+    accentSoft: '#e9ecfb',
+    bad: '#b44758',
+    warn: '#98671d',
+    info: '#2e7485',
+    baseA: '#335da8',
+    baseT: '#7a519c',
+    baseG: '#217568',
+    baseC: '#a15e39',
+    baseN: '#6b7889'
   };
 
-  U.MONO = '"Cascadia Mono", "JetBrains Mono", Consolas, monospace';
-  U.SANS = '"Inter", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif';
-  U.SERIF = 'Georgia, "Songti SC", SimSun, serif';
+  U.MONO = '"JetBrains Mono", "Cascadia Mono", "Cascadia Code", "SFMono-Regular", Consolas, ui-monospace, monospace';
+  U.SANS = '"Inter", "Segoe UI Variable Text", "Segoe UI", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, sans-serif';
+  U.SERIF = U.SANS;
 
   U.esc = function (value) {
     return String(value == null ? '' : value)

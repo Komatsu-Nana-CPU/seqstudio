@@ -126,9 +126,9 @@
             '<canvas class="rscu-canvas" id="rscu-canvas" aria-label="64 个密码子的 RSCU 条形图"></canvas>',
             '<div class="rscu-legend">',
               '<div class="rscu-legend__items">',
-                '<span><i style="background:#2e6a56"></i>同义密码子深色</span>',
-                '<span><i style="background:#96b6a6"></i>同义密码子浅色</span>',
-                '<span><i style="background:#a5a296"></i>终止密码子</span>',
+              '<span><i style="background:#3a49b6"></i>同义密码子深色</span>',
+              '<span><i style="background:#a8b3f0"></i>同义密码子浅色</span>',
+              '<span><i style="background:#a7b0bf"></i>终止密码子</span>',
               '</div>',
               '<span>RSCU &gt; 1 表示该密码子使用频率高于同义密码子均值</span>',
             '</div>',
@@ -271,15 +271,21 @@
           var x = px(index) - barW / 2;
           var h = row.rscu / maxY * ph;
           var fill;
-          if (row.aa === '*') fill = index % 2 ? '#b9b5aa' : '#a5a296';
-          else fill = index % 2 ? '#96b6a6' : '#2e6a56';
+          if (row.aa === '*') fill = index % 2 ? '#c0c8d5' : '#a7b0bf';
+          else fill = index % 2 ? '#a8b3f0' : '#3a49b6';
           if (rscuHover === index) fill = row.aa === '*' ? P.ink3 : P.accent2;
           ctx2.fillStyle = fill;
-          ctx2.fillRect(x, baseY - h, barW, h);
-          if (rscuHover === index) {
+          if (h > 0) {
+            ctx2.beginPath();
+            ctx2.roundRect(x, baseY - h, barW, h, [Math.min(3, barW / 2), Math.min(3, barW / 2), 0, 0]);
+            ctx2.fill();
+          }
+          if (rscuHover === index && h > 0) {
             ctx2.strokeStyle = P.ink;
             ctx2.lineWidth = 1;
-            ctx2.strokeRect(x + 0.5, baseY - h + 0.5, barW - 1, h - 1);
+            ctx2.beginPath();
+            ctx2.roundRect(x + 0.5, baseY - h + 0.5, barW - 1, h - 1, 2);
+            ctx2.stroke();
           }
         });
 

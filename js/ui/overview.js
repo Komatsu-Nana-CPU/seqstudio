@@ -389,6 +389,8 @@
       ctx2.clearRect(0, 0, width, height);
       ctx2.save();
       ctx2.font = '10px ' + U.MONO;
+      ctx2.lineJoin = 'round';
+      ctx2.lineCap = 'round';
 
       function yGC(value) { return y0 + (1 - Math.max(0, Math.min(100, value)) / 100) * ph; }
       function ySkew(value) { return y0 + (1 - (Math.max(-1, Math.min(1, value)) + 1) / 2) * ph; }
@@ -407,7 +409,7 @@
       ctx2.setLineDash([]);
 
       // 右侧 GC skew 零线，与 GC 50% 线重合，使用语义色区分。
-      ctx2.strokeStyle = 'rgba(58,92,122,.55)';
+      ctx2.strokeStyle = 'rgba(46,116,133,.55)';
       ctx2.setLineDash([2, 3]);
       ctx2.beginPath();
       ctx2.moveTo(x0, ySkew(0) + 0.5);
@@ -478,7 +480,7 @@
       ctx2.lineTo(pts[pts.length - 1].x, baseY);
       ctx2.lineTo(pts[0].x, baseY);
       ctx2.closePath();
-      ctx2.fillStyle = 'rgba(46,106,86,.06)';
+      ctx2.fillStyle = 'rgba(77,91,199,.09)';
       ctx2.fill();
 
       ctx2.beginPath();
@@ -502,7 +504,7 @@
 
       if (hoverIndex >= 0 && hoverIndex < pts.length) {
         var hp = pts[hoverIndex];
-        ctx2.strokeStyle = 'rgba(27,26,23,.28)';
+      ctx2.strokeStyle = 'rgba(21,26,36,.24)';
         ctx2.lineWidth = 1;
         ctx2.setLineDash([2, 3]);
         ctx2.beginPath();

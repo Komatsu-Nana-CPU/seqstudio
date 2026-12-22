@@ -141,9 +141,9 @@
       var accent = orf.strand === '+' ? U.PALETTE.accent : U.PALETTE.info;
       var isSelected = state.selected && state.selected === orfKey(orf);
       var isHover = state.hovered && state.hovered === orfKey(orf);
-      var fill = orf.strand === '+' ? 'rgba(46,106,86,.10)' : 'rgba(58,92,122,.10)';
-      if (isSelected) fill = 'rgba(163,58,46,.16)';
-      else if (isHover) fill = orf.strand === '+' ? 'rgba(46,106,86,.26)' : 'rgba(58,92,122,.24)';
+      var fill = orf.strand === '+' ? 'rgba(77,91,199,.12)' : 'rgba(46,116,133,.12)';
+      if (isSelected) fill = 'rgba(180,71,88,.18)';
+      else if (isHover) fill = orf.strand === '+' ? 'rgba(77,91,199,.25)' : 'rgba(46,116,133,.23)';
       var stroke = isSelected ? U.PALETTE.bad : (isHover ? accent : accent);
       var lineWidth = isSelected || isHover ? 1.5 : 1;
       var bodyW = Math.max(1, width - 4);
@@ -151,7 +151,7 @@
       ctx2.strokeStyle = stroke;
       ctx2.lineWidth = lineWidth;
       ctx2.beginPath();
-      ctx2.rect(x, y, bodyW, h);
+      ctx2.roundRect(x, y, bodyW, h, 3);
       ctx2.fill();
       ctx2.stroke();
       // 方向箭头
@@ -255,7 +255,7 @@
         // 轨道背景与分隔
         for (var lane = 0; lane < 6; lane++) {
           var top = t + lane * laneH;
-          ctx2.fillStyle = lane % 2 === 0 ? '#faf7f0' : '#f7f4ec';
+          ctx2.fillStyle = lane % 2 === 0 ? '#fbfcff' : '#f4f7fc';
           ctx2.fillRect(l, top, pw, laneH);
           ctx2.strokeStyle = P.line;
           ctx2.lineWidth = 1;
@@ -263,7 +263,7 @@
           ctx2.moveTo(l, top + laneH + 0.5);
           ctx2.lineTo(l + pw, top + laneH + 0.5);
           ctx2.stroke();
-          ctx2.strokeStyle = 'rgba(210,203,187,.55)';
+          ctx2.strokeStyle = 'rgba(199,209,224,.55)';
           ctx2.beginPath();
           ctx2.moveTo(l, top + laneH / 2 + 0.5);
           ctx2.lineTo(l + pw, top + laneH / 2 + 0.5);

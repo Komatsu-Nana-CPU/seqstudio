@@ -1,41 +1,27 @@
 <!DOCTYPE html>
-<html lang="zh-CN" class="theme-sage">
+<html lang="zh-CN" class="theme-indigo">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f3ec">
+  <meta name="theme-color" content="#f8fafd">
   <meta name="color-scheme" content="light">
   <meta name="description" content="SeqStudio：离线、零依赖、浏览器本地的序列与基因组分析工作台。">
   <title>SeqStudio · 序列与基因组分析工作台</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="assets/style.css">
   <link rel="stylesheet" href="assets/app.css">
+  <link rel="stylesheet" href="assets/workspace.css">
 </head>
 <body>
   <div class="app">
     <header class="topbar">
       <div class="topbar__brand">
-        <div class="brand">SeqStudio<sup>®</sup></div>
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span class="brand-word">SeqStudio</span>
+        </div>
         <span class="topbar__kicker">序列与基因组分析</span>
       </div>
-      <span class="topbar__divider" aria-hidden="true"></span>
-      <nav class="tabs" role="tablist" aria-label="分析模块">
-        <button type="button" class="tab" role="tab" data-module="overview" aria-selected="true">
-          <span class="tab__dot" aria-hidden="true"></span>概览
-        </button>
-        <button type="button" class="tab" role="tab" data-module="align" aria-selected="false">
-          <span class="tab__dot" aria-hidden="true"></span>比对
-        </button>
-        <button type="button" class="tab" role="tab" data-module="orf" aria-selected="false">
-          <span class="tab__dot" aria-hidden="true"></span>ORF
-        </button>
-        <button type="button" class="tab" role="tab" data-module="codon" aria-selected="false">
-          <span class="tab__dot" aria-hidden="true"></span>密码子
-        </button>
-        <button type="button" class="tab" role="tab" data-module="phylo" aria-selected="false">
-          <span class="tab__dot" aria-hidden="true"></span>系统发育
-        </button>
-      </nav>
       <div class="topbar__spacer"></div>
       <div class="topbar__actions">
         <span class="chip topbar__dataset" id="dataset-chip">
@@ -55,9 +41,39 @@
 
     <div class="workbench">
       <aside class="col col--left sidebar" aria-label="序列集与数据集">
+        <div class="sidebar__nav">
+          <div class="side-nav__title">分析模块</div>
+          <nav class="tabs side-nav" role="tablist" aria-label="分析模块">
+            <button type="button" class="tab" role="tab" data-module="overview" aria-selected="true">
+              <span class="tab__index">01</span><span class="tab__label">概览</span>
+            </button>
+            <button type="button" class="tab" role="tab" data-module="align" aria-selected="false">
+              <span class="tab__index">02</span><span class="tab__label">比对</span>
+            </button>
+            <button type="button" class="tab" role="tab" data-module="orf" aria-selected="false">
+              <span class="tab__index">03</span><span class="tab__label">ORF</span>
+            </button>
+            <button type="button" class="tab" role="tab" data-module="codon" aria-selected="false">
+              <span class="tab__index">04</span><span class="tab__label">密码子</span>
+            </button>
+            <button type="button" class="tab" role="tab" data-module="phylo" aria-selected="false">
+              <span class="tab__index">05</span><span class="tab__label">系统发育</span>
+            </button>
+          </nav>
+        </div>
+
+        <div class="dataset-picker sidebar__source">
+          <div class="sidebar__kicker">
+            <label class="field__label" for="dataset-select">数据集</label>
+            <span class="badge badge--neutral">内置</span>
+          </div>
+          <select class="select" id="dataset-select" aria-label="选择数据集"></select>
+          <p class="hint sidebar__data-note" id="sidebar-data-note">内置数据为可复现的模拟数据，用于演示与算法验证。</p>
+        </div>
+
         <div class="sidebar__head">
           <div class="sidebar__kicker">
-            <span class="eyebrow">当前数据集</span>
+            <span class="eyebrow">序列集</span>
             <span class="sidebar__module" id="module-indicator">模块 01 / 概览</span>
           </div>
           <div class="sidebar__title-row">
@@ -91,15 +107,6 @@
             </svg>
             导入 FASTA
           </button>
-          <div class="sidebar__rule"></div>
-          <div class="dataset-picker">
-            <div class="sidebar__kicker">
-              <label class="field__label" for="dataset-select">数据集</label>
-              <span class="badge badge--neutral">内置</span>
-            </div>
-            <select class="select" id="dataset-select" aria-label="选择数据集"></select>
-          </div>
-          <p class="hint sidebar__data-note" id="sidebar-data-note">内置数据为可复现的模拟数据，用于演示与算法验证。</p>
         </div>
       </aside>
 
