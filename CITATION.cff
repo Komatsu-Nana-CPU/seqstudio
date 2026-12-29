@@ -8,7 +8,7 @@ authors:
 repository-code: "https://github.com/Komatsu-Nana-CPU/seqstudio"
 url: "https://komatsu-nana-cpu.github.io/seqstudio/"
 license: MIT
-version: "1.0.0"
+version: "1.0.1"
 date-released: "2026-12-29"
 abstract: "A browser-based sequence analysis workbench with sequence overview, pairwise alignment, ORF discovery, codon usage and phylogenetic analysis. Built-in data are simulated; all computation runs locally in the browser."
 keywords:

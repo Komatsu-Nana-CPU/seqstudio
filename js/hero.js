@@ -49,6 +49,17 @@
   function init() {
     if (!window.THREE) return fallback('unsupported');
 
+    // Probe before handing the context to Three.js: its renderer logs
+    // console errors when WebGL is disabled even though we catch the throw.
+    try {
+      var probe = document.createElement('canvas');
+      probe.width = 1;
+      probe.height = 1;
+      if (!probe.getContext('webgl2') && !probe.getContext('webgl')) return fallback('no-webgl');
+    } catch (err) {
+      return fallback('no-webgl');
+    }
+
     var renderer;
     try {
       renderer = new THREE.WebGLRenderer({
