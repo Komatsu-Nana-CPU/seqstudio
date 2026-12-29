@@ -138,13 +138,13 @@
       var width = Math.max(2.5, (high - low + 1) / seqLength * plotW);
       var h = 10;
       var y = laneY - h / 2;
-      var accent = orf.strand === '+' ? U.PALETTE.accent : U.PALETTE.info;
       var isSelected = state.selected && state.selected === orfKey(orf);
       var isHover = state.hovered && state.hovered === orfKey(orf);
-      var fill = orf.strand === '+' ? 'rgba(77,91,199,.12)' : 'rgba(46,116,133,.12)';
-      if (isSelected) fill = 'rgba(180,71,88,.18)';
-      else if (isHover) fill = orf.strand === '+' ? 'rgba(77,91,199,.25)' : 'rgba(46,116,133,.23)';
-      var stroke = isSelected ? U.PALETTE.bad : (isHover ? accent : accent);
+      var accent = orf.strand === '+' ? '#5db9ff' : '#61e2c5';
+      var fill = orf.strand === '+' ? 'rgba(79,165,255,.22)' : 'rgba(84,222,192,.18)';
+      if (isSelected) fill = 'rgba(255,182,88,.28)';
+      else if (isHover) fill = orf.strand === '+' ? 'rgba(79,165,255,.40)' : 'rgba(84,222,192,.34)';
+      var stroke = isSelected ? '#ffc16d' : accent;
       var lineWidth = isSelected || isHover ? 1.5 : 1;
       var bodyW = Math.max(1, width - 4);
       ctx2.fillStyle = fill;
@@ -249,27 +249,27 @@
         geom = { l: l, t: t, pw: pw, ph: ph, laneH: laneH, seqLength: seqLength };
 
         ctx2.clearRect(0, 0, width, height);
-        ctx2.fillStyle = P.paper2;
+        ctx2.fillStyle = '#070a10';
         ctx2.fillRect(0, 0, width, height);
 
         // 轨道背景与分隔
         for (var lane = 0; lane < 6; lane++) {
           var top = t + lane * laneH;
-          ctx2.fillStyle = lane % 2 === 0 ? '#fbfcff' : '#f4f7fc';
+          ctx2.fillStyle = lane % 2 === 0 ? '#080d15' : '#070a10';
           ctx2.fillRect(l, top, pw, laneH);
-          ctx2.strokeStyle = P.line;
+          ctx2.strokeStyle = 'rgba(255,255,255,.11)';
           ctx2.lineWidth = 1;
           ctx2.beginPath();
           ctx2.moveTo(l, top + laneH + 0.5);
           ctx2.lineTo(l + pw, top + laneH + 0.5);
           ctx2.stroke();
-          ctx2.strokeStyle = 'rgba(199,209,224,.55)';
+          ctx2.strokeStyle = 'rgba(255,255,255,.055)';
           ctx2.beginPath();
           ctx2.moveTo(l, top + laneH / 2 + 0.5);
           ctx2.lineTo(l + pw, top + laneH / 2 + 0.5);
           ctx2.stroke();
         }
-        ctx2.strokeStyle = P.line2;
+        ctx2.strokeStyle = 'rgba(255,255,255,.19)';
         ctx2.lineWidth = 1;
         ctx2.beginPath();
         ctx2.moveTo(l, t + laneH * 3 + 0.5);
@@ -285,14 +285,14 @@
         ctx2.textBaseline = 'top';
         ticks.forEach(function (position) {
           var x = l + (position / seqLength) * pw;
-          ctx2.strokeStyle = P.line;
+          ctx2.strokeStyle = 'rgba(255,255,255,.10)';
           ctx2.setLineDash([2, 3]);
           ctx2.beginPath();
           ctx2.moveTo(x + 0.5, t);
           ctx2.lineTo(x + 0.5, t + ph);
           ctx2.stroke();
           ctx2.setLineDash([]);
-          ctx2.fillStyle = P.ink4;
+          ctx2.fillStyle = 'rgba(245,245,247,.44)';
           var label = position === 0 ? '1' : U.fmtInt(position + 1);
           if (position === seqLength) label = U.fmtInt(seqLength);
           ctx2.fillText(label, Math.min(width - 16, Math.max(l, x)), t + ph + 8);
@@ -307,7 +307,7 @@
         for (var frame = 0; frame < 6; frame++) {
           var strand = frame < 3 ? '+' : '−';
           var number = (frame % 3) + 1;
-          ctx2.fillStyle = frame < 3 ? P.accent : P.info;
+          ctx2.fillStyle = frame < 3 ? '#5db9ff' : '#61e2c5';
           ctx2.fillText(strand + number, l - 8, t + frame * laneH + laneH / 2);
         }
 
@@ -330,19 +330,19 @@
         });
 
         if (!orfs.length) {
-          ctx2.fillStyle = P.ink4;
+          ctx2.fillStyle = 'rgba(245,245,247,.42)';
           ctx2.font = '11px ' + U.SANS;
           ctx2.textAlign = 'center';
           ctx2.textBaseline = 'middle';
           ctx2.fillText('当前条件下没有 ORF', l + pw / 2, t + ph / 2);
         }
 
-        ctx2.strokeStyle = P.line2;
+        ctx2.strokeStyle = 'rgba(255,255,255,.18)';
         ctx2.lineWidth = 1;
         ctx2.strokeRect(l + 0.5, t + 0.5, pw - 1, ph - 1);
       }
 
-      chart = U.mountCanvas(canvas, 320, draw);
+      chart = U.mountCanvas(canvas, 360, draw);
 
       function findAt(event) {
         if (!geom) return null;

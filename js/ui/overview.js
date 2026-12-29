@@ -480,7 +480,7 @@
       ctx2.lineTo(pts[pts.length - 1].x, baseY);
       ctx2.lineTo(pts[0].x, baseY);
       ctx2.closePath();
-      ctx2.fillStyle = 'rgba(77,91,199,.09)';
+      ctx2.fillStyle = 'rgba(0,113,227,.075)';
       ctx2.fill();
 
       ctx2.beginPath();

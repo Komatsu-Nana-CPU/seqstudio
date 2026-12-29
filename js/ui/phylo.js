@@ -227,7 +227,7 @@
 
       '<section class="panel phylo-controls-panel">',
         '<div class="panel-head"><div class="panel-head__title"><b>建树参数</b><span>参数</span></div>' +
-          '<div class="panel-head__meta">树由当前左栏分析集构建</div></div>',
+          '<div class="panel-head__meta">树由当前分析集构建</div></div>',
         '<div class="panel-body">',
           '<div class="phylo-controls">',
             '<div class="field field--method"><span class="field__label">方法</span>' +
@@ -383,7 +383,7 @@
           if (j === i) return '<td class="diag">0.0000</td>';
           var text = isFinite(value) ? U.fixed(value, 4) : '∞';
           var alpha = maxDistance ? 0.02 + Math.min(1, value / maxDistance) * 0.09 : 0.02;
-    return '<td class="lower-heat" style="background:rgba(77,91,199,' + alpha.toFixed(3) + ')">' + text + '</td>';
+    return '<td class="lower-heat" style="background:rgba(102,224,187,' + alpha.toFixed(3) + ')">' + text + '</td>';
         }).join('');
         return '<tr><th class="row-head" scope="row" title="' + U.esc(dm.names[i]) + '">' + U.esc(cleanName(dm.names[i])) + '</th>' + cells + '</tr>';
       }).join('');

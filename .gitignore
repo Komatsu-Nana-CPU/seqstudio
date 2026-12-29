@@ -1,4 +1,5 @@
 .preview/
+.preview-server.pid
 node_modules/
 *.log
 .DS_Store

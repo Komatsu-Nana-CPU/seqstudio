@@ -12,30 +12,30 @@
   var U = UI.util = {};
 
   U.PALETTE = {
-    paper: '#f2f4f8',
+    paper: '#ffffff',
     paper2: '#ffffff',
-    paper3: '#e8edf5',
-    ink: '#151a24',
-    ink2: '#344054',
-    ink3: '#566377',
-    ink4: '#5f6e80',
-    line: '#dfe5ee',
-    line2: '#c7d1e0',
-    accent: '#4d5bc7',
-    accent2: '#3845aa',
-    accentSoft: '#e9ecfb',
-    bad: '#b44758',
-    warn: '#98671d',
-    info: '#2e7485',
-    baseA: '#335da8',
-    baseT: '#7a519c',
-    baseG: '#217568',
-    baseC: '#a15e39',
-    baseN: '#6b7889'
+    paper3: '#f5f5f7',
+    ink: '#1d1d1f',
+    ink2: '#2c2c2e',
+    ink3: '#6e6e73',
+    ink4: '#7a7a81',
+    line: '#dedee3',
+    line2: '#c7c7cc',
+    accent: '#0071e3',
+    accent2: '#0062c4',
+    accentSoft: '#eaf4ff',
+    bad: '#bf3045',
+    warn: '#a15f08',
+    info: '#d96a1e',
+    baseA: '#1777d8',
+    baseT: '#9850c5',
+    baseG: '#178a58',
+    baseC: '#bf6c14',
+    baseN: '#777885'
   };
 
-  U.MONO = '"JetBrains Mono", "Cascadia Mono", "Cascadia Code", "SFMono-Regular", Consolas, ui-monospace, monospace';
-  U.SANS = '"Inter", "Segoe UI Variable Text", "Segoe UI", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, sans-serif';
+  U.MONO = '"SF Mono", "Cascadia Mono", "Cascadia Code", "JetBrains Mono", Consolas, ui-monospace, monospace';
+  U.SANS = '"Inter Variable", -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Segoe UI", sans-serif';
   U.SERIF = U.SANS;
 
   U.esc = function (value) {
@@ -368,11 +368,6 @@
       exportBtn.disabled = !exportHandler;
       exportBtn.title = exportHandler ? '导出当前视图结果' : '当前视图没有可导出的结果';
     }
-    var moduleTag = document.getElementById('module-indicator');
-    if (moduleTag) {
-      var labels = { overview: '概览', align: '比对', orf: 'ORF', codon: '密码子', phylo: '系统发育' };
-      moduleTag.textContent = '模块 ' + String(moduleOrder.indexOf(state.module) + 1).padStart(2, '0') + ' / ' + labels[state.module];
-    }
   }
 
   function buildSidebar() {
@@ -404,6 +399,7 @@
         '<span class="item__name">' + U.esc(record.name) + '</span>',
         '<span class="item__meta">' + (current ? '<span class="current-mark">当前</span> · ' : '') +
           U.fmtInt(record.seq.length) + ' bp · GC ' + U.fixed(gc, 1) + '%</span>',
+        '<span class="seq-item__meter" aria-hidden="true"><i style="width:' + Math.max(0, Math.min(100, gc)).toFixed(1) + '%"></i></span>',
         '</span>',
         '<button type="button" class="seq-toggle" aria-pressed="' + (selected ? 'true' : 'false') + '"',
         ' aria-label="' + (selected ? '从分析集移除 ' : '加入分析集 ') + U.esc(record.name) + '" data-toggle="' + index + '">' +
@@ -482,6 +478,7 @@
         if (mainEl) mainEl.scrollTop = scrollTop;
       });
     }
+    if (window.SeqMotion) window.SeqMotion.afterRender(mainEl, state.module, !!preserveScroll);
   }
 
   function makeContext() {
@@ -515,16 +512,33 @@
     };
   }
 
+  var moduleScrollSerial = 0;
+  function scrollWithModule() {
+    if (!window.SeqMotion) return;
+    var serial = ++moduleScrollSerial;
+    window.SeqMotion.scrollToModule();
+    // Modules such as align render their first result on a timer. Retry after
+    // that content has joined the document so the scroll can use its height.
+    window.setTimeout(function () {
+      if (serial === moduleScrollSerial) window.SeqMotion.scrollToModule();
+    }, 90);
+    window.setTimeout(function () {
+      if (serial === moduleScrollSerial) window.SeqMotion.scrollToModule();
+    }, 320);
+  }
+
   function go(name) {
     if (moduleOrder.indexOf(name) < 0) name = 'overview';
     if (state.module === name) {
       renderModule(false);
+      scrollWithModule();
       return;
     }
     state.module = name;
     lastScroll = mainEl ? mainEl.scrollTop : 0;
     syncChrome();
     renderModule(false);
+    scrollWithModule();
   }
 
   // ------------------------------------------------------------------

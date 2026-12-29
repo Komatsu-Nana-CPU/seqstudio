@@ -89,8 +89,8 @@
       '<section class="module module--codon">',
       '<header class="module-head">',
         '<div class="module-head__main">',
-          '<div class="eyebrow">模块 04 / 密码子使用</div>',
-          '<h1 class="title">密码子使用</h1>',
+      '<div class="eyebrow">模块 04 / 密码子偏好性</div>',
+      '<h1 class="title">密码子偏好性</h1>',
           '<p class="module-desc">基于一组 CDS 计算 RSCU、CAI、ENC 与 GC3s。条形图与散点均使用合并后的密码子计数，统计在当前浏览器内完成。</p>',
         '</div>',
         '<div class="module-head__side">',
@@ -126,8 +126,8 @@
             '<canvas class="rscu-canvas" id="rscu-canvas" aria-label="64 个密码子的 RSCU 条形图"></canvas>',
             '<div class="rscu-legend">',
               '<div class="rscu-legend__items">',
-              '<span><i style="background:#3a49b6"></i>同义密码子深色</span>',
-              '<span><i style="background:#a8b3f0"></i>同义密码子浅色</span>',
+              '<span><i style="background:#0071e3"></i>RSCU &gt; 1 · 使用偏多</span>',
+              '<span><i style="background:#8bc9ff"></i>RSCU &lt; 1 · 使用偏少</span>',
               '<span><i style="background:#a7b0bf"></i>终止密码子</span>',
               '</div>',
               '<span>RSCU &gt; 1 表示该密码子使用频率高于同义密码子均值</span>',
@@ -225,6 +225,12 @@
         var barW = Math.max(3, slot * 0.64);
         var baseY = t + ph;
         var maxY = maxRscuAxis;
+        var rscuHigh = ctx2.createLinearGradient(0, baseY, 0, t);
+        rscuHigh.addColorStop(0, '#0067d7');
+        rscuHigh.addColorStop(1, '#55adff');
+        var rscuLow = ctx2.createLinearGradient(0, baseY, 0, t);
+        rscuLow.addColorStop(0, '#7fb7e7');
+        rscuLow.addColorStop(1, '#c7e6ff');
         var px = function (index) { return l + slot * index + slot / 2; };
         var py = function (value) { return baseY - (value / maxY) * ph; };
 
@@ -272,7 +278,7 @@
           var h = row.rscu / maxY * ph;
           var fill;
           if (row.aa === '*') fill = index % 2 ? '#c0c8d5' : '#a7b0bf';
-          else fill = index % 2 ? '#a8b3f0' : '#3a49b6';
+          else fill = row.rscu > 1 ? rscuHigh : rscuLow;
           if (rscuHover === index) fill = row.aa === '*' ? P.ink3 : P.accent2;
           ctx2.fillStyle = fill;
           if (h > 0) {
@@ -317,7 +323,7 @@
         ctx2.fillText('RSCU', 3, t - 12);
       };
 
-      var rscuChart = U.mountCanvas(rscuCanvas, 310, drawRscu);
+      var rscuChart = U.mountCanvas(rscuCanvas, 350, drawRscu);
       charts.push(rscuChart);
       rscuCanvas.addEventListener('mousemove', function (event) {
         var rect = rscuCanvas.getBoundingClientRect();

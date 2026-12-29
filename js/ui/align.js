@@ -5,7 +5,7 @@
   var Core = root.SeqCore;
   var A = Core.align;
 
-  var HEAT = ['#f5f7fc', '#ebeff9', '#dfe5f6', '#d0d9f2', '#bbc8ed', '#a1b3e7', '#849ada', '#667fce', '#4158b9'];
+    var HEAT = ['#070b12', '#09111f', '#0b182c', '#0e223e', '#122f53', '#183f6c', '#225389', '#2e6ba6', '#4c9bd6'];
   var METHOD_LABELS = {
     nw: 'Needleman-Wunsch · 全局',
     sw: 'Smith-Waterman · 局部',
@@ -131,7 +131,7 @@
         '<header class="module-head"><div class="module-head__main"><div class="eyebrow">模块 02 / 双序列比对</div>' +
         '<h1 class="title">双序列比对</h1><p class="module-desc">全局、局部与仿射空位比对，含完整动态规划矩阵与回溯路径。</p></div>' +
         '<div class="module-head__side"><div class="module-head__meta"><span class="chip">分析集 ' + pool.length + ' 条</span></div></div></header>' +
-        '<div class="empty"><span class="eyebrow">至少两条序列</span><p>至少需要在左侧选择两条序列，才能构建比对。' +
+        '<div class="empty"><span class="eyebrow">至少两条序列</span><p>至少需要在序列长廊中选择两条序列，才能构建比对。' +
         '当前分析集只有 ' + pool.length + ' 条。</p><button type="button" class="btn btn--solid" id="align-select-all">全选序列</button></div></section>';
       var btnAll = container.querySelector('#align-select-all');
       if (btnAll) btnAll.addEventListener('click', function () { ctx.selectAll(); });
@@ -291,13 +291,6 @@
       if (!isFinite(min)) { min = 0; max = 1; }
       if (max <= min) max = min + 1;
 
-      function colorFor(value) {
-        if (value <= -1e8) return '#f5f7fc';
-        var t = (value - min) / (max - min);
-        t = Math.max(0, Math.min(0.9999, t));
-        return HEAT[Math.floor(t * HEAT.length)];
-      }
-
       function heatLegend() {
         return '<span class="heat-legend"><span class="heat-legend__label">低</span>' +
           HEAT.map(function (color) { return '<i style="background:' + color + '"></i>'; }).join('') +
@@ -312,13 +305,19 @@
         var ph = Math.max(20, height - t - 26);
         geometry = { l: l, t: t, pw: pw, ph: ph };
         ctx.clearRect(0, 0, width, height);
-        ctx.fillStyle = U.PALETTE.paper2;
+        ctx.fillStyle = '#070a10';
         ctx.fillRect(0, 0, width, height);
 
         var dispCols = Math.min(cols, 256);
         var dispRows = Math.min(rows, 256);
-        var cw = pw / dispCols;
-        var ch = ph / dispRows;
+        var heatRgb = HEAT.map(function (hex) {
+          return [parseInt(hex.slice(1, 3), 16), parseInt(hex.slice(3, 5), 16), parseInt(hex.slice(5, 7), 16)];
+        });
+        var bitmap = document.createElement('canvas');
+        bitmap.width = dispCols;
+        bitmap.height = dispRows;
+        var bitmapCtx = bitmap.getContext('2d');
+        var pixels = bitmapCtx.createImageData(dispCols, dispRows);
 
         var groupW = cols / dispCols;
         var groupH = rows / dispRows;
@@ -341,17 +340,25 @@
               }
             }
             var avg = count ? sum / count : -1e8;
-            ctx.fillStyle = colorFor(avg);
-            ctx.fillRect(l + dc * cw, t + dr * ch, cw + 0.35, ch + 0.35);
+            var color = avg <= -1e8 ? heatRgb[0] : heatRgb[Math.floor(Math.max(0, Math.min(0.9999, (avg - min) / (max - min))) * HEAT.length)];
+            var px = (dr * dispCols + dc) * 4;
+            pixels.data[px] = color[0];
+            pixels.data[px + 1] = color[1];
+            pixels.data[px + 2] = color[2];
+            pixels.data[px + 3] = 255;
           }
         }
+        bitmapCtx.putImageData(pixels, 0, 0);
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(bitmap, l, t, pw, ph);
 
-        ctx.strokeStyle = U.PALETTE.line;
+        ctx.strokeStyle = 'rgba(255,255,255,.14)';
         ctx.lineWidth = 1;
         ctx.strokeRect(l + 0.5, t + 0.5, pw - 1, ph - 1);
 
         ctx.font = '10px ' + U.MONO;
-        ctx.fillStyle = U.PALETTE.ink4;
+        ctx.fillStyle = 'rgba(245,245,247,.46)';
         ctx.textBaseline = 'middle';
         ctx.textAlign = 'right';
         [0, Math.floor((rows - 1) / 2), rows - 1].forEach(function (rowValue) {
@@ -381,16 +388,16 @@
             if (p === 0) ctx.moveTo(x, y);
             else ctx.lineTo(x, y);
           }
-          ctx.strokeStyle = 'rgba(255,255,255,.92)';
-          ctx.lineWidth = 3.2;
+          ctx.strokeStyle = 'rgba(2,9,17,.88)';
+          ctx.lineWidth = 4.2;
           ctx.lineJoin = 'round';
           ctx.lineCap = 'round';
           ctx.stroke();
-          ctx.strokeStyle = U.PALETTE.accent2;
-          ctx.lineWidth = 1.5;
+          ctx.strokeStyle = 'rgba(222,249,255,.98)';
+          ctx.lineWidth = 1.65;
           ctx.stroke();
           var last = path[path.length - 1];
-          ctx.fillStyle = U.PALETTE.accent2;
+          ctx.fillStyle = '#e4fbff';
           ctx.beginPath();
           ctx.arc(geometry.l + ((last.j + 0.5) / cols) * geometry.pw, geometry.t + ((last.i + 0.5) / rows) * geometry.ph, 2, 0, Math.PI * 2);
           ctx.fill();
@@ -400,7 +407,7 @@
           var hy = geometry.t + (hoverCell.row / rows) * geometry.ph;
           var cellW = Math.max(2, geometry.pw / cols);
           var cellH = Math.max(2, geometry.ph / rows);
-          ctx.strokeStyle = U.PALETTE.ink;
+          ctx.strokeStyle = 'rgba(255,255,255,.86)';
           ctx.lineWidth = 1;
           ctx.strokeRect(hx + 0.5, hy + 0.5, cellW - 1, cellH - 1);
         }
@@ -450,7 +457,7 @@
             hoverCell = null;
             chart.redraw();
           }
-    if (readout) readout.innerHTML = '悬停矩阵查看 (i, j) 与分数 · 靛蓝线为回溯路径';
+    if (readout) readout.innerHTML = '悬停矩阵查看 (i, j) 与分数 · 亮线为回溯路径';
           U.hideTip();
           return;
         }
@@ -471,7 +478,7 @@
       canvas.addEventListener('mouseleave', function () {
         hoverCell = null;
         if (chart) chart.redraw();
-    if (readout) readout.innerHTML = '悬停矩阵查看 (i, j) 与分数 · 靛蓝线为回溯路径';
+    if (readout) readout.innerHTML = '悬停矩阵查看 (i, j) 与分数 · 亮线为回溯路径';
         U.hideTip();
       });
     }
@@ -521,7 +528,7 @@
             '</div>' +
             '<div class="panel-body">' +
               '<div class="matrix-wrap"><canvas class="matrix-canvas" id="dp-canvas" aria-label="动态规划打分矩阵热力图"></canvas></div>' +
-        '<div class="matrix-readout" id="matrix-readout">悬停矩阵查看 (i, j) 与分数 · 靛蓝线为回溯路径</div>' +
+        '<div class="matrix-readout" id="matrix-readout">悬停矩阵查看 (i, j) 与分数 · 亮线为回溯路径</div>' +
               '<div class="matrix-footer">' +
                 '<span id="matrix-legend"></span>' +
                 '<span class="matrix-caption">横轴：序列 B 的位点 j；纵轴：序列 A 的位点 i</span>' +
