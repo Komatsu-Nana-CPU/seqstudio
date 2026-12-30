@@ -2,7 +2,7 @@
 
 **在浏览器中完成轻量序列分析。** 从 FASTA 导入、碱基组成与 GC 曲线，到双序列比对、ORF、密码子偏好性和系统发育树，SeqStudio 把常用的小型序列分析流程放在一个本地网页工作台里。分析代码、模拟数据和界面资源都在仓库中，不依赖远程 API 或 CDN。
 
-[**在线体验 →**](https://komatsu-nana-cpu.github.io/seqstudio/)
+[**在线体验 →**](https://seqstudio.pages.dev/)
 
 ![SeqStudio 首屏](docs/screenshots/hero.png)
 
@@ -69,7 +69,7 @@
 
 ### 在线使用
 
-打开 [https://komatsu-nana-cpu.github.io/seqstudio/](https://komatsu-nana-cpu.github.io/seqstudio/)，使用近期版本的 Chrome 或 Edge。无需安装；页面首次打开需要网络从 GitHub Pages 下载静态资源。
+打开 [https://seqstudio.pages.dev/](https://seqstudio.pages.dev/)，使用近期版本的 Chrome 或 Edge。无需安装；页面首次打开需要网络从 Cloudflare Pages 下载静态资源。
 
 基本流程：
 
@@ -99,7 +99,7 @@
 
 **“可离线使用”的准确含义是：分析用的 HTML、CSS、JavaScript、字体和 Three.js 都在仓库里，拿到这些文件后不需要联网，也没有远程推理、上传接口或 CDN。**
 
-- **GitHub Pages 本身不是离线应用**：页面没有 Service Worker，也没有做 PWA 安装；没有打开过在线页面、只靠浏览器缓存不能保证离线访问。要离线使用，请先通过 `Code > Download ZIP` 下载仓库，或 `git clone` 到本机。
+- **在线演示本身不是离线应用**：页面没有 Service Worker，也没有做 PWA 安装；没有打开过在线页面、只靠浏览器缓存不能保证离线访问。要离线使用，请先通过 `Code > Download ZIP` 下载仓库，或 `git clone` 到本机。
 - 下载后 **直接打开 `index.html`** 即可离线使用；要使用 `http://127.0.0.1:8137/` 这个本地地址，则还需要本机有 Python 3 来运行静态服务器，Windows 用户可直接用 `start-preview.cmd`。
 - 在 Chrome 159 中用 `file://` 且通过 DevTools 禁用网络验证过：`navigator.onLine === false`、页面字体（Inter Variable）加载成功、WebGL 首屏正常运行、概览 KPI 显示、比对模块能够计算并绘出矩阵，无 console 报错。分析核心、Canvas 2D 图表、SVG 树和导出逻辑都是同一套本地代码。
 - FASTA 导入使用浏览器 `FileReader`，导出来自本地 `Blob`；导入内容不会上传。某些浏览器对 `file://` 下载、剪贴板或本地文件读取有更严格的限制，遇到这类浏览器权限问题时请改用本地静态服务器或在线 Pages。
