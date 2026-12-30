@@ -49,13 +49,14 @@
   function init() {
     if (!window.THREE) return fallback('unsupported');
 
-    // Probe before handing the context to Three.js: its renderer logs
+    // Create the context before handing it to Three.js: its renderer logs
     // console errors when WebGL is disabled even though we catch the throw.
+    // Reuse the same context so the availability probe costs no extra GPU context.
+    var renderContext = null;
     try {
-      var probe = document.createElement('canvas');
-      probe.width = 1;
-      probe.height = 1;
-      if (!probe.getContext('webgl2') && !probe.getContext('webgl')) return fallback('no-webgl');
+      var contextAttrs = { alpha: true, antialias: true, powerPreference: 'high-performance' };
+      renderContext = canvas.getContext('webgl2', contextAttrs) || canvas.getContext('webgl', contextAttrs);
+      if (!renderContext) return fallback('no-webgl');
     } catch (err) {
       return fallback('no-webgl');
     }
@@ -64,6 +65,7 @@
     try {
       renderer = new THREE.WebGLRenderer({
         canvas: canvas,
+        context: renderContext,
         antialias: true,
         alpha: true,
         powerPreference: 'high-performance'
