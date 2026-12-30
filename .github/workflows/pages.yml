@@ -19,7 +19,9 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
+    # The GitHub-hosted ubuntu-latest queue for this account stalled on
+    # 2026-12-30; the repository owner's ephemeral local runner completed it.
+    runs-on: [self-hosted, seqstudio-local]
     steps:
       - name: Checkout
         uses: actions/checkout@v4
