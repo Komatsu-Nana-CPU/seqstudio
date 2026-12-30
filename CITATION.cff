@@ -6,7 +6,7 @@ authors:
   - family-names: Chen
     given-names: Caizhen
 repository-code: "https://github.com/Komatsu-Nana-CPU/seqstudio"
-url: "https://komatsu-nana-cpu.github.io/seqstudio/"
+url: "https://seqstudio.pages.dev/"
 license: MIT
 version: "1.0.2"
 date-released: "2026-12-29"
